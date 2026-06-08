@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: btc-intelligence
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/dashboard
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+    disk:
+      name: btc-data
+      mountPath: /app/data
+      sizeGB: 1
